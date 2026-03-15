@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 - 个人财富管理系统</title>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      
+      .login-container {
+        background: white;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+      }
+      
+      .login-title {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 30px;
+        color: #333;
+      }
+      
+      .form-group {
+        margin-bottom: 20px;
+      }
+      
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #555;
+      }
+      
+      .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+      }
+      
+      .form-group input:focus {
+        outline: none;
+        border-color: #4CAF50;
+      }
+      
+      .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      
+      .btn-login:hover {
+        background: #45a049;
+      }
+      
+      .message {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 14px;
+        display: none;
+      }
+      
+      .message.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      
+      .message.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      
+      .register-link {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+      }
+      
+      .register-link a {
+        color: #4CAF50;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      
+      .register-link a:hover {
+        text-decoration: underline;
+      }
+      
+      /* 密码本样式 */
+      .password-book {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        border: 1px solid #e9ecef;
+      }
+      
+      .password-book h3 {
+        font-size: 14px;
+        color: #495057;
+        margin-bottom: 10px;
+      }
+      
+      .password-book p {
+        font-size: 12px;
+        color: #6c757d;
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+      
+      .password-book .tip {
+        font-weight: 500;
+        color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h1 class="login-title">个人财富管理系统</h1>
+      
+      <div id="loginForm">
+        <div class="form-group">
+          <label for="userId">用户ID</label>
+          <input type="text" id="userId" placeholder="请输入用户ID">
+        </div>
+        
+        <div class="form-group">
+          <label for="password">密码</label>
+          <input type="password" id="password" placeholder="请输入密码">
+        </div>
+        
+        <button class="btn-login" onclick="login()">登录</button>
+        
+        <div id="message" class="message"></div>
+        
+        <div class="register-link">
+          还没有账号？<a onclick="showRegister()">立即注册</a>
+        </div>
+      </div>
+      
+      <div id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label for="regUserId">用户ID</label>
+          <input type="text" id="regUserId" placeholder="请输入用户ID">
+        </div>
+        
+        <div class="form-group">
+          <label for="regPassword">密码</label>
+          <input type="password" id="regPassword" placeholder="请输入密码">
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmPassword">确认密码</label>
+          <input type="password" id="confirmPassword" placeholder="请再次输入密码">
+        </div>
+        
+        <button class="btn-login" onclick="register()">注册</button>
+        
+        <div id="regMessage" class="message"></div>
+        
+        <div class="register-link">
+          已有账号？<a onclick="showLogin()">立即登录</a>
+        </div>
+      </div>
+      
+      <!-- 账户密码本 -->
+      <div class="password-book">
+        <h3>🔐 账户密码本</h3>
+        <p class="tip">💡 为了防止账户丢失，请记录好您的账户信息：</p>
+        <p>• 建议使用不同场景的账户ID（如：个人、家庭、测试）</p>
+        <p>• 密码建议包含字母、数字和特殊字符</p>
+        <p>• 定期更换密码，确保账户安全</p>
+        <p>• 不要与他人共享账户信息</p>
+      </div>
+    </div>
+    
+    <script>
+      // 用户数据存储（实际应用中应该使用后端数据库）
+      let users = JSON.parse(localStorage.getItem('wealth_users')) || [
+        { userId: 'admin', password: '123456' },
+        { userId: 'user1', password: 'password1' },
+        { userId: 'test', password: 'test123' }
+      ];
+      
+      // 保存用户数据到本地存储
+      function saveUsers() {
+        localStorage.setItem('wealth_users', JSON.stringify(users));
+      }
+      
+      // 显示登录表单
+      function showLogin() {
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+        hideMessage();
+      }
+      
+      // 显示注册表单
+      function showRegister() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+        hideMessage();
+      }
+      
+      // 隐藏消息
+      function hideMessage() {
+        document.getElementById('message').style.display = 'none';
+        document.getElementById('regMessage').style.display = 'none';
+      }
+      
+      // 显示消息
+      function showMessage(elementId, text, isSuccess) {
+        const messageEl = document.getElementById(elementId);
+        messageEl.textContent = text;
+        messageEl.className = 'message ' + (isSuccess ? 'success' : 'error');
+        messageEl.style.display = 'block';
+      }
+      
+      // 清除密码输入框
+      function clearPassword() {
+        document.getElementById('password').value = '';
+      }
+      
+      // 登录功能
+      function login() {
+        const userId = document.getElementById('userId').value.trim();
+        const password = document.getElementById('password').value;
+        
+        // 验证输入
+        if (!userId) {
+          showMessage('message', '请输入用户ID', false);
+          return;
+        }
+        if (!password) {
+          showMessage('message', '请输入密码', false);
+          return;
+        }
+        
+        // 查找用户
+        const user = users.find(u => u.userId === userId);
+        
+        if (!user) {
+          // ID不存在
+          showMessage('message', 'ID错误', false);
+          return;
+        }
+        
+        if (user.password !== password) {
+          // 密码错误 - 显示错误消息并清除密码
+          showMessage('message', '密码错误', false);
+          clearPassword();
+          return;
+        }
+        
+        // 登录成功
+        showMessage('message', '登录成功', true);
+        
+        // 保存登录状态
+        localStorage.setItem('wealth_current_user', userId);
+        
+        // 检查是否是首次登录
+        const userKey = `wealth_user_${userId}`;
+        const userData = JSON.parse(localStorage.getItem(userKey)) || {};
+        
+        if (!userData.hasSeenGuide) {
+          // 首次登录，设置标记
+          userData.hasSeenGuide = false; // 还未查看指南
+          localStorage.setItem(userKey, JSON.stringify(userData));
+        }
+        
+        // 延迟跳转到主页面
+        setTimeout(() => {
+          window.location.href = 'wealth.html';
+        }, 1000);
+      }
+      
+      // 注册功能
+      function register() {
+        const userId = document.getElementById('regUserId').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        
+        // 验证输入
+        if (!userId) {
+          showMessage('regMessage', '请输入用户ID', false);
+          return;
+        }
+        if (!password) {
+          showMessage('regMessage', '请输入密码', false);
+          return;
+        }
+        if (password !== confirmPassword) {
+          showMessage('regMessage', '两次输入的密码不一致', false);
+          return;
+        }
+        
+        // 检查用户ID是否已存在
+        if (users.some(u => u.userId === userId)) {
+          showMessage('regMessage', '账户已有人使用', false);
+          return;
+        }
+        
+        // 添加新用户
+        users.push({ userId, password });
+        saveUsers();
+       // 注册成功
+        showMessage('regMessage', '注册成功，请登录', true);
+        
+        // 发送注册事件
+        gtag('event', 'sign_up', {
+          'method': 'email',
+          'user_type': 'new'
+        });
+        
+        // 延迟返回登录页面
+        setTimeout(() => {
+          showLogin();
+        }, 1500);
+      }
+      
+
+      
+      // 页面加载时初始化
+      window.onload = function() {
+        saveUsers(); // 确保初始数据已保存
+      };
+      
+      // 支持回车键登录
+      document.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          if (document.getElementById('loginForm').style.display !== 'none') {
+            login();
+          } else {
+            register();
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+# 开发工具和配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+
+# 临时文件
+tmp/
+temp/
+
+# 开发脚本（保留应用必需的文件）
+scripts/monitor_github.py
+scripts/visualize_github_stats.py
+scripts/collect_github_data.sh
+
+# 文档文件（保留 README）
+*.md
+!README.md
+
+# GitHub Actions 工作流
+.github/workflows/monitor-user-behavior.yml
+
+# 数据文件（保留应用必需的数据）
+data/user_behavior.json
+data/*.png
+data/*.md
